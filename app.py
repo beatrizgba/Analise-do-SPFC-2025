@@ -15,8 +15,13 @@ df = pd.read_csv('dados-spfc-limpo.csv')
 with open("style.css") as f:
     st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
+header1, header2 = st.columns([1, 9])
 
-st.title('TEMPORADA 2025')
+with header1:
+    st.image('spfc.webp', width=100)
+
+with header2:
+    st.title('TEMPORADA 2025')
 
 jogos = len(df)
 vitorias = (df['resultado'] == 'V').sum()
@@ -194,29 +199,157 @@ with col_graf5:
     marcando_f = ((df['gols_marcados'] > 0) & (df['estadio'] == 'visitante')).sum()
 
     dados_jogos = pd.DataFrame({
-    'tipo': ['casa', 'casa', 'fora', 'fora'],
-    'categoria': ['sem sofrer gol', 'marcando gol', 'sem sofrer gol', 'marcando gol'],
-    'valor': [sem_gols_c, marcando_c, sem_gols_f, marcando_f]
+        'tipo': ['casa', 'casa', 'fora', 'fora'],
+        'categoria': ['Jogos sem sofrer gol', 'Jogos marcando gol', 'Jogos sem sofrer gol', 'Jogos marcando gol'],
+        'valor': [sem_gols_c, marcando_c, sem_gols_f, marcando_f]
     })
+
+    df_filtrado_casa = dados_jogos[dados_jogos['tipo'] == 'casa']
+    df_filtrado_fora = dados_jogos[dados_jogos['tipo'] == 'fora']
 
 
     with col_graf5_1:
-        grafico1_jogos = px.bar(
-            dados_jogos,
+        grafico_jogos_casa = px.bar(
+            df_filtrado_casa,
+            x='categoria', 
+            y='valor',
+            color='categoria', 
+            color_discrete_sequence=['#D32F2F', '#373737'],
+            labels={'categoria': ''},
+            text='valor'
+        )
+
+        grafico_jogos_casa.update_yaxes(
+            title_text=''
+        )
+
+        grafico_jogos_casa.update_xaxes(
+            title_text='Casa',
+            showticklabels=False # Esconde os textos brancos no eixo X (opcional para visual clean)
+        )
+
+        grafico_jogos_casa.update_layout(
+            height=338,
+            margin=dict(l=0, r=0, t=0, b=0), 
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=8.2, 
+                xanchor="center",
+                x=0.5
+            )
+        )
+
+        st.plotly_chart(grafico_jogos_casa, use_container_width=True)
+    
+    with col_graf5_2:
+        grafico_jogos_fora = px.bar(
+            df_filtrado_fora,
             x='categoria',
             y='valor',
-            color_discrete_sequence=['#D32F2F'],
-            text=''
+            color_discrete_sequence=['#D32F2F', '#373737'],
+            color='categoria',
+            text='valor'
         )
 
-        grafico_top_pedras.update_yaxes(
-            title_text='none',
+        grafico_jogos_fora.update_xaxes(
+            title_text='Fora',
+            showticklabels=False
+        )
+        
+        grafico_jogos_fora.update_yaxes(
+            title_text=''
         )
 
-        grafico_top_pedras.update_xaxes(
-            title_text='none'
+        grafico_jogos_fora.update_layout(
+            height=338,
+            showlegend=False, 
+            margin=dict(l=0, r=0, t=50, b=0)
+        )
+        
+
+        st.plotly_chart(grafico_jogos_fora, use_container_width=True)
+
+
+
+with col_graf6:
+    st.subheader("Ataque e Defesa: Fora vs Casa")
+    col_graf6_1, col_graf6_2 = st.columns(2)
+
+
+    gols_sofridos_c = df.loc[df['estadio'] == 'mandante', 'gols_sofridos'].sum()
+    gols_marcados_c = df.loc[df['estadio'] == 'mandante', 'gols_marcados'].sum()
+    gols_sofridos_f = df.loc[df['estadio'] == 'visitante', 'gols_sofridos'].sum()
+    gols_marcados_f = df.loc[df['estadio'] == 'visitante', 'gols_marcados'].sum()
+
+    dados_gols = pd.DataFrame({
+            'tipo': ['casa', 'casa', 'fora', 'fora'],
+            'categoria': ['Gols Sofridos', 'Gols Marcados', 'Gols Sofridos', 'Gols Marcados'],
+            'valor': [gols_sofridos_c, gols_marcados_c, gols_sofridos_f, gols_marcados_f]
+        })
+    
+    df_filtrado_casa_gols = dados_gols[dados_gols['tipo'] == 'casa']
+    df_filtrado_fora_gols = dados_gols[dados_gols['tipo'] == 'fora']
+   
+
+    with col_graf6_1:
+        grafico_gols_casa = px.bar(
+            df_filtrado_casa_gols,
+            x='categoria', 
+            y='valor',
+            color='categoria', 
+            color_discrete_sequence=['#D32F2F', '#373737'],
+            labels={'categoria': ''},
+            text='valor'
         )
 
-        st.plotly_chart(grafico1_jogos, use_container_width=True)
+        grafico_gols_casa.update_yaxes(
+            title_text=''
+        )
 
+        grafico_gols_casa.update_xaxes(
+            title_text='Casa',
+            showticklabels=False # Esconde os textos brancos no eixo X (opcional para visual clean)
+        )
 
+        grafico_gols_casa.update_layout(
+            height=338,
+            margin=dict(l=0, r=0, t=0, b=0), 
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=8.2, 
+                xanchor="center",
+                x=0.5
+            )
+        )
+
+        st.plotly_chart(grafico_gols_casa, use_container_width=True)
+    
+    with col_graf6_2:
+        grafico_gols_fora = px.bar(
+            df_filtrado_fora_gols,
+            x='categoria',
+            y='valor',
+            color_discrete_sequence=['#D32F2F', '#373737'],
+            color='categoria',
+            text='valor'
+        )
+
+        grafico_gols_fora.update_xaxes(
+            title_text='Fora',
+            showticklabels=False
+        )
+        
+        grafico_gols_fora.update_yaxes(
+            title_text=''
+        )
+
+        grafico_gols_fora.update_layout(
+            height=338,
+            showlegend=False, 
+            margin=dict(l=0, r=0, t=50, b=0)
+        )
+        
+
+        st.plotly_chart(grafico_gols_fora, use_container_width=True)
