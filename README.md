@@ -2,6 +2,10 @@
 
 Exploratory analysis and interactive **Streamlit** dashboard of São Paulo FC's 38 matches in the 2025 Brazilian Série A (*Brasileirão*). The project covers the full workflow: cleaning raw match data, building derived metrics, exploring them in a notebook and presenting them in a dashboard.
 
+🔗 **Live app:** https://spfc-estatisticas.streamlit.app/
+
+> The app is hosted on Streamlit Community Cloud and goes to sleep after a period without visits. If it is asleep, click **"Yes, get this app back up!"** and wait a few seconds.
+
 ---
 
 ## 🎯 Questions
