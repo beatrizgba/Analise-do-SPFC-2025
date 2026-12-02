@@ -82,4 +82,4 @@ streamlit run app.py
 
 ## 👩‍💻 Author
 
-**Beatriz Almeida** · [GitHub](https://github.com/beatrizgba) · [Email](mailto:beatrizgbalmeida@gmail.com)
+**Beatriz Almeida** · [LinkedIn](https://www.linkedin.com/in/beatrizgbalmeida/) · [GitHub](https://github.com/beatrizgba) · [Email](mailto:beatrizgbalmeida@gmail.com)
