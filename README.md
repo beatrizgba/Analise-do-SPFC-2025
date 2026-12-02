@@ -6,6 +6,8 @@ Exploratory analysis and interactive **Streamlit** dashboard of São Paulo FC's 
 
 > The app is hosted on Streamlit Community Cloud and goes to sleep after a period without visits. If it is asleep, click **"Yes, get this app back up!"** and wait a few seconds.
 
+![SPFC 2025 dashboard](images/dashboard.png)
+
 ---
 
 ## 🎯 Questions
@@ -69,6 +71,7 @@ Analise-do-SPFC-2025/
 ├── analise.ipynb           # Exploratory analysis notebook
 ├── app.py                  # Streamlit dashboard
 ├── style.css               # Dashboard styling
+├── images/dashboard.png    # Dashboard screenshot
 ├── requirements.txt
 └── README.md
 ```
